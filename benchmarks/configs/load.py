@@ -19,6 +19,7 @@ from benchmarks.configs.names import (
     PretrainingExperiments,
     UnsupervisedInferenceExperiments,
     YcbExperiments,
+    SDRExperiments,
 )
 
 __all__ = ["load_configs", "load_config"]
@@ -81,6 +82,7 @@ def select_config(experiment: str) -> dict:
         field.name for field in fields(UnsupervisedInferenceExperiments)
     ]
     my_experiment_names = [field.name for field in fields(MyExperiments)]
+    sdr_experiment_names = [field.name for field in fields(SDRExperiments)]
 
     if experiment in monty_world_experiment_names:
         from benchmarks.configs.monty_world_experiments import CONFIGS as MONTY_WORLD
@@ -110,6 +112,10 @@ def select_config(experiment: str) -> dict:
         from benchmarks.configs.my_experiments import CONFIGS as MY_EXPERIMENTS
 
         return MY_EXPERIMENTS
+    elif experiment in sdr_experiment_names:
+        from benchmarks.configs.sdr_experiments import CONFIGS as SDR_EXPERIMENTS
+
+        return SDR_EXPERIMENTS
 
     elif experiment in FOLLOW_UP_NAMES:
         from benchmarks.configs.follow_ups import CONFIGS as FOLLOW_UP_EXPERIMENTS

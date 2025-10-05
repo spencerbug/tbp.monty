@@ -9,6 +9,8 @@
 # https://opensource.org/licenses/MIT.
 
 import copy
+from tests.utils.skip_habitat import skip_if_no_habitat
+skip_if_no_habitat()
 import unittest
 
 import numpy as np

@@ -13,6 +13,9 @@ import logging
 import os
 import pprint
 import time
+from pathlib import Path
+import importlib
+from typing import Any
 
 from tbp.monty.frameworks.config_utils.cmd_parser import create_cmd_parser
 from tbp.monty.frameworks.utils.dataclass_utils import config_to_dict
@@ -46,16 +49,20 @@ def print_config(config):
 
 def run(config):
     with config["experiment_class"](config) as exp:
-        # TODO: Later will want to evaluate every x episodes or epochs
-        # this could probably be solved with just setting the logging freqency
-        # Since each trainng loop already does everything that eval does.
         if exp.do_train:
             print("---------training---------")
             exp.train()
-
         if exp.do_eval:
             print("---------evaluating---------")
             exp.evaluate()
+
+
+def _resolve_obj(qualname: str) -> Any:
+    mod_name, attr = qualname.rsplit(".", 1)
+    mod = importlib.import_module(mod_name)
+    return getattr(mod, attr)
+
+
 
 
 def main(all_configs, experiments=None):

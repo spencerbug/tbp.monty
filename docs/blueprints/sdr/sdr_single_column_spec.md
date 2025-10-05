@@ -5,7 +5,7 @@ Goal: Implement a **single-column** SDR learning stack with path integration, fe
 ---
 
 ## File Structure (single-column subset)
-
+```
 src/tbp/monty/frameworks/sdr/
   __init__.py
   encoders.py               # HebbianSPEncoder, FeaturePrototypeBank
@@ -31,7 +31,7 @@ benchmarks/configs/
 
 docs/
   sdr_single_column_spec.md # Dev doc built from this prompt
-
+```
 ---
 
 ## Core Representations & Notation

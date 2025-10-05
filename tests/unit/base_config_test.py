@@ -9,10 +9,8 @@
 # https://opensource.org/licenses/MIT.
 import pytest
 
-pytest.importorskip(
-    "habitat_sim",
-    reason="Habitat Sim optional dependency not installed.",
-)
+from tests.utils.skip_habitat import skip_if_no_habitat
+skip_if_no_habitat()
 
 import copy
 import logging

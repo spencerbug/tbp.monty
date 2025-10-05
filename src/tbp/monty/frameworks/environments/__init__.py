@@ -1,3 +1,9 @@
+from .spherical_object_viewer import SphericalObjectViewerEnv, SphericalViewerConfig  # noqa: F401
+
+__all__ = [
+	"SphericalObjectViewerEnv",
+	"SphericalViewerConfig",
+]
 # Copyright 2025 Thousand Brains Project
 # Copyright 2022-2024 Numenta Inc.
 #

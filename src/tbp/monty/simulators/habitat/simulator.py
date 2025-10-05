@@ -15,6 +15,7 @@ See Also:
 """
 
 from collections import defaultdict
+import os
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -110,6 +111,18 @@ class HabitatSim(HabitatActuator):
         enable_physics: bool = True,  # Physics is now standard
     ):
         backend_config = habitat_sim.SimulatorConfiguration()
+        # Optional GPU / EGL overrides:
+        # MONTY_HABITAT_GPU_ID: explicit GPU device id (default 0)
+        # MONTY_HABITAT_FORCE_CPU=1: attempt CPU / software rendering path (gpu_device_id = -1)
+        # These allow CI or headless environments to steer habitat-sim without code edits.
+        try:
+            if os.environ.get("MONTY_HABITAT_FORCE_CPU") in ("1", "true", "True"):
+                backend_config.gpu_device_id = -1  # type: ignore[attr-defined]
+            else:
+                gpu_id = int(os.environ.get("MONTY_HABITAT_GPU_ID", "0"))
+                backend_config.gpu_device_id = gpu_id  # type: ignore[attr-defined]
+        except Exception:  # pragma: no cover - defensive; attributes may differ by habitat-sim build
+            pass
         backend_config.physics_config_file = DEFAULT_PHYSICS_CONFIG
         # NOTE that currently we do not have gravity, although this can be adjusted in
         # the above config by setting "gravity": [0, -9.8, 0]

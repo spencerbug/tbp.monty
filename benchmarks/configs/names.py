@@ -90,6 +90,10 @@ class MyExperiments:
     # Add your experiment names here
     pass
 
+@dataclass
+class SDRExperiments:
+    sdr_single_column_spherical_demo: dict
+
 
 current_module = sys.modules[__name__]
 for _name, obj in inspect.getmembers(current_module):

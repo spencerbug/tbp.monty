@@ -18,6 +18,37 @@ Our [**API documentation** here](https://api-monty.thousandbrains.org).
 
 You can find detailed instructions on how to install the project requirements and how to get started [here](https://thousandbrainsproject.readme.io/docs/getting-started)
 
+## Runtime Environment Variables (Rendering / Tests)
+
+Some components (Habitat-based simulations and the spherical SDR demo) rely on an OpenGL/EGL context. The simulator can be steered via environment variables:
+
+| Variable | Purpose | Default |
+|----------|---------|---------|
+| `MONTY_HABITAT_GPU_ID` | Select GPU device id for habitat-sim | `0` |
+| `MONTY_HABITAT_FORCE_CPU` | Force CPU/software rendering (`gpu_device_id=-1`) | unset |
+| `MONTY_FORCE_HABITAT` | Force-run habitat tests even if probe fails | unset |
+| `MONTY_DISABLE_HABITAT` | Force-skip habitat tests regardless of probe | unset |
+
+Typical headless (software) fallback setup:
+```
+apt-get update && apt-get install -y libegl1 libgl1-mesa-dri libglx-mesa0
+export MONTY_HABITAT_FORCE_CPU=1
+pytest -q
+```
+
+To re-enable all habitat tests after provisioning EGL/GPU:
+```
+MONTY_FORCE_HABITAT=1 pytest -q
+```
+
+## SDR Single-Column Spherical Demo
+
+An experimental sparse distributed representation (SDR) single-column prototype can be invoked via benchmarks:
+```
+python benchmarks/run.py --experiments sdr_single_column_spherical_demo
+```
+It produces step and episode metrics under `outputs/sdr_single/` (CSV). This path currently bypasses the standard experiment scaffolding for faster iteration.
+
 # Current Performance
 We regularly evaluate this system against a set of sensorimotor tasks, summarized in the **[benchmark experiments](./benchmarks/configs/)**. Any time a functional change is made to the code, these experiments are rerun, and results are updated.
 
